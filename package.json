@@ -1,0 +1,23 @@
+{
+  "name": "phishing-drill-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "企业钓鱼邮件安全意识演练平台（私有/云端部署）",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,client -c green,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "seed": "npm run seed --prefix server",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "start:prod": "npm run build && npm start --prefix server",
+    "always-on:start": "powershell -ExecutionPolicy Bypass -File ./scripts/windows/start-always-on.ps1",
+    "always-on:stop": "powershell -ExecutionPolicy Bypass -File ./scripts/windows/stop-always-on.ps1",
+    "always-on:install": "powershell -ExecutionPolicy Bypass -File ./scripts/windows/install-startup-task.ps1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

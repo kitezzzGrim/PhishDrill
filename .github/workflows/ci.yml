@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            client/package-lock.json
+            server/package-lock.json
+      - name: Install client dependencies
+        run: npm ci --prefix client
+      - name: Build client
+        run: npm run build --prefix client
+      - name: Install server dependencies
+        run: npm ci --prefix server
+      - name: Server syntax check
+        run: |
+          node --check server/src/index.js
+          node --check server/src/seed.js
+          node --check server/src/routes/reports.js
+          node --check server/src/reportWordDocx.js
+          node --check server/src/mailer.js

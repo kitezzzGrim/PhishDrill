@@ -1,0 +1,25 @@
+services:
+  phishdrill:
+    build: .
+    ports:
+      - "${PORT:-4000}:4000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4000
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:4000}
+      API_BASE_URL: ${API_BASE_URL:-http://localhost:4000}
+      JWT_SECRET: ${JWT_SECRET:?请在 .env 中设置 JWT_SECRET}
+      DATA_DIR: /data
+      TRUST_PROXY: ${TRUST_PROXY:-true}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      SIMULATE_SEND: ${SIMULATE_SEND:-true}
+      # 首次空库可 true 灌演示账号；上线改密后建议 false
+      SEED_ON_BOOT: ${SEED_ON_BOOT:-false}
+      ORG_NAME: ${ORG_NAME:-}
+    volumes:
+      - phish_data:/data
+    restart: unless-stopped
+
+volumes:
+  phish_data:

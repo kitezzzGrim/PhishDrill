@@ -1,0 +1,36 @@
+# dependencies
+node_modules/
+.tools/
+
+# build output
+client/dist/
+server/dist/
+
+# runtime data
+server/data/
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# backups / local artifacts
+*.bak
+*.bak_*
+*.bak-*
+*.bak.*
+backups/
+*.tgz
+*.tar.gz
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp

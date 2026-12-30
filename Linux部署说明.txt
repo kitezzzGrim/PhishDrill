@@ -1,0 +1,65 @@
+# PhishDrill Linux 版部署说明（20261109 更新版）
+
+本包为最新代码（含二维码钓鱼、落地页伪装、提交数据明文记录等全部功能），
+适用于 Ubuntu / Debian / CentOS 等 Linux 云服务器或虚拟机。
+
+## 系统要求
+- Linux x86_64 / arm64
+- Node.js 22+（22.x LTS 推荐）
+- 内存 ≥ 1GB，磁盘 ≥ 2GB
+
+## 一键部署
+在包目录执行：
+    chmod +x scripts/linux/*.sh
+    ./scripts/linux/deploy.sh
+
+脚本会自动：
+1. 检测 Node 22+
+2. 安装服务端依赖（npm install --omit=dev）
+3. 生成 .env（自动探测本机 IP、随机 JWT_SECRET）
+4. 初始化数据库与演示账号（admin / Admin@123）
+
+## 启动方式（二选一）
+A. 前台运行（简单，保持终端打开）：
+    ./scripts/linux/start.sh
+
+B. 常驻后台（云服务器推荐，开机自启 + 崩溃重启）：
+    sudo ./scripts/linux/install-systemd.sh
+    停止：systemctl stop phishdrill
+
+## 访问
+- 本机：http://127.0.0.1:4000
+- 外部：http://<服务器IP>:4000（需在安全组/防火墙放行 TCP 4000）
+- 健康检查：curl http://127.0.0.1:4000/healthz
+
+## 演示账号
+| 用户 | 密码 | 角色 |
+| --- | --- | --- |
+| admin | Admin@123 | 管理员 |
+| operator | Oper@123 | 操作员 |
+| auditor | Audit@123 | 审计员 |
+| sec | Sec@123 | 部门安全员 |
+
+## 真实发信（关键）
+1. 登录后台 → 系统设置 → SMTP 配置，填入你的 SMTP（如 QQ 邮箱：smtp.qq.com:465，账号+授权码）
+2. 确保 .env 中 SIMULATE_SEND=false（默认）
+3. 创建演练时「发送通道」选择邮箱通道（不要选「模拟发送」）
+
+## 重要提示
+- 演练进行中请保持服务常开；关闭后员工点击钓鱼链接将无法写入数据。
+- 若服务器有公网 IP，建议用域名 + Nginx 反向代理到 4000，并设置 HTTPS；
+  修改 .env 的 PUBLIC_BASE_URL / API_BASE_URL 为 https 地址。
+- 提交的收货地址/手机号等会明文记录并展示在演练详情「实时行为流」，
+  请妥善保管服务器与后台账号，避免敏感信息泄露。
+
+## 目录说明
+| 路径 | 说明 |
+| --- | --- |
+| scripts/linux | deploy / start / stop / systemd 一键脚本 |
+| client/dist | 已构建的前端（无需重新构建） |
+| client/src | 前端源码（可再开发） |
+| server/src | 后端源码 |
+| server/data | SQLite 数据（首次部署自动生成） |
+| DEPLOY.md / README.md | 详细部署文档 |
+
+仅用于经授权的安全意识演练。
